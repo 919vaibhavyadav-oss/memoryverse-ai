@@ -1,0 +1,30 @@
+# MemoryVerse AI — backend dependencies.
+# Deliberately free of C-extension builds so it installs on any machine
+# (incl. Windows / Python 3.13) with no compiler or build tools.
+
+# --- Web framework ---
+fastapi==0.115.6
+uvicorn==0.34.0
+python-multipart==0.0.20
+pydantic==2.10.5
+pydantic-settings==2.7.1
+python-dotenv==1.0.1
+
+# --- Database ---
+SQLAlchemy==2.0.37
+
+# --- LLM (reasoning: categorization, relationships, RAG answers) ---
+groq==0.15.0
+
+# --- Vector search / embeddings (pure NumPy, local, no API key) ---
+numpy==2.2.1
+
+# --- Document parsing ---
+pypdf==5.1.0
+python-docx==1.1.2
+
+# --- Optional OCR for scanned images/PDFs ---
+# Requires the Tesseract binary installed separately; the app degrades
+# gracefully if Pillow / Tesseract are missing.
+Pillow==11.1.0
+pytesseract==0.3.13

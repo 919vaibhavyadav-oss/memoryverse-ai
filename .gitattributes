@@ -1,0 +1,4 @@
+# Normalize line endings to LF in the repository, checkout native on each OS.
+* text=auto
+*.ps1 text eol=crlf
+*.sh text eol=lf
