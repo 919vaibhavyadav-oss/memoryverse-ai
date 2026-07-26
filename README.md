@@ -8,6 +8,10 @@
 
 **“I never have to search through folders again.”**
 
+### 🌐 [**Live Demo →**](https://memoryverse-ai-five.vercel.app)
+
+<sub>*(hosted free — the first load may take ~50s while the backend wakes from sleep)*</sub>
+
 </div>
 
 ---
