@@ -82,7 +82,7 @@ flowchart TD
     API -->|JSON| UI
 ```
 
-See [`docs/architecture.md`](docs/architecture.md) for the full data-flow and retrieval-pipeline diagrams, and [`docs/thought-process.md`](docs/thought-process.md) for the design rationale.
+See [`docs/architecture.md`](docs/architecture.md) for the full data-flow and retrieval-pipeline diagrams, [`docs/thought-process.md`](docs/thought-process.md) for the design rationale, and [`docs/REVIEWER_NOTES.md`](docs/REVIEWER_NOTES.md) for a reviewer's evaluation guide (how to test + where each AI/ML technique lives).
 
 ## Tech Stack
 
