@@ -140,6 +140,18 @@ python seed_sample_data.py --reset
 
 > **No Groq key?** Everything still works in **Heuristic mode** (shown in the sidebar). Add a key to `.env` and restart the backend for smarter AI. To re-analyze existing documents after adding a key: `POST /api/documents/reprocess`.
 
+> **Windows shortcut:** double-click **`Open MemoryVerse.bat`** to launch both servers and open the app in your browser automatically.
+
+---
+
+## 🌐 Deploy a public URL (optional)
+
+Put MemoryVerse online for free — **Render** (backend) + **Vercel** (frontend) — so anyone
+can visit without cloning. The repo already includes a [`render.yaml`](render.yaml) blueprint,
+[`frontend/vercel.json`](frontend/vercel.json), env-based CORS and startup auto-seed.
+
+👉 Full step-by-step: **[DEPLOY.md](DEPLOY.md)**
+
 ---
 
 ## Project Structure

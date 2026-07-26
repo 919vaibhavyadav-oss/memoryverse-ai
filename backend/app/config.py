@@ -19,7 +19,12 @@ class Settings(BaseSettings):
     groq_model: str = "llama-3.3-70b-versatile"
 
     data_dir: str = "data"
+    # Allowed CORS origin(s). Comma-separated, or "*" to allow any (handy for a
+    # public demo where the frontend is hosted on a separate domain).
     frontend_origin: str = "http://localhost:5173"
+    # Seed sample data on startup if the database is empty (used on cloud deploys
+    # so the live URL is never blank).
+    auto_seed: bool = False
 
     # ---- Derived paths ----
     @property

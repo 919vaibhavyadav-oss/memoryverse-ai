@@ -6,8 +6,15 @@ import type {
   TimelineEvent,
 } from "./types";
 
-// In dev, Vite proxies /api to the backend. Override with VITE_API_BASE if needed.
-const BASE = (import.meta as any).env?.VITE_API_BASE ?? "";
+// In dev, Vite proxies /api to the backend. In production set VITE_API_BASE to
+// the deployed backend URL. Accepts a bare host too (scheme is added).
+function resolveBase(): string {
+  let base: string = (import.meta as any).env?.VITE_API_BASE ?? "";
+  base = base.trim().replace(/\/+$/, ""); // strip trailing slash
+  if (base && !/^https?:\/\//i.test(base)) base = `https://${base}`;
+  return base;
+}
+const BASE = resolveBase();
 
 async function json<T>(res: Response): Promise<T> {
   if (!res.ok) {

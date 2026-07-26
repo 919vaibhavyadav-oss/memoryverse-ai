@@ -1,0 +1,23 @@
+# Render Blueprint — deploys the MemoryVerse AI backend (FastAPI).
+# In the Render dashboard: New +  ->  Blueprint  ->  connect this repo.
+# You'll be prompted to paste your GROQ_API_KEY (it is never stored in the repo).
+services:
+  - type: web
+    name: memoryverse-backend
+    runtime: python
+    plan: free
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.7"
+      - key: GROQ_API_KEY
+        sync: false # prompts you in the dashboard; keeps the secret out of git
+      - key: GROQ_MODEL
+        value: llama-3.3-70b-versatile
+      - key: FRONTEND_ORIGIN
+        value: "*" # allow the Vercel frontend (public demo, no auth/cookies)
+      - key: AUTO_SEED
+        value: "true" # seed sample data so the live URL is never empty
