@@ -39,9 +39,13 @@ export function Upload({
     if (!url.trim()) return;
     setBusy(true);
     try {
-      const doc = await api.ingestUrl(url.trim(), urlTitle.trim() || undefined);
-      setJustAdded((prev) => [doc, ...prev]);
-      toast(`✓ Link added → ${doc.category}`);
+      const docs = await api.ingestUrl(url.trim(), urlTitle.trim() || undefined);
+      setJustAdded((prev) => [...docs, ...prev]);
+      toast(
+        docs.length === 1
+          ? `✓ Added → ${docs[0].category}`
+          : `✓ Imported ${docs.length} GitHub repos as Projects`
+      );
       setUrl("");
       setUrlTitle("");
       onChanged();
@@ -89,9 +93,13 @@ export function Upload({
 
       <div className="card" style={{ marginTop: 20 }}>
         <div className="section-title">🔗 Add a portfolio or GitHub link</div>
+        <div style={{ color: "var(--muted)", fontSize: 13, marginTop: -6, marginBottom: 12 }}>
+          Paste a <strong>GitHub repo</strong> to import it as a Project (README + languages + topics),
+          or your <strong>GitHub profile</strong> to import <em>all</em> your repos at once. Any other portfolio URL works too.
+        </div>
         <div className="row" style={{ gap: 10, alignItems: "stretch" }}>
           <input
-            placeholder="https://github.com/you/project or portfolio URL"
+            placeholder="github.com/your-username  ·  github.com/you/repo  ·  portfolio URL"
             value={url}
             onChange={(e) => setUrl(e.target.value)}
             onKeyDown={(e) => e.key === "Enter" && handleUrl()}

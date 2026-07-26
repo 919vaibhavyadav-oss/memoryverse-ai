@@ -50,14 +50,15 @@ export const api = {
     return json(await fetch(`${BASE}/api/ingest/file`, { method: "POST", body: form }));
   },
 
-  async ingestUrl(url: string, title?: string): Promise<DocumentItem> {
-    return json(
+  async ingestUrl(url: string, title?: string): Promise<DocumentItem[]> {
+    const res = await json<{ documents: DocumentItem[] }>(
       await fetch(`${BASE}/api/ingest/url`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ url, title }),
       })
     );
+    return res.documents;
   },
 
   async deleteDocument(id: string): Promise<void> {

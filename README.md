@@ -28,7 +28,7 @@ Upload anything from your academic & professional life. MemoryVerse AI reads it,
 
 | Module | What it delivers |
 | --- | --- |
-| **1 · AI Data Ingestion** | Drop PDFs, DOCX, images, text files or portfolio/GitHub links. Text is extracted (with OCR fallback for scanned images). Originals are stored untouched. |
+| **1 · AI Data Ingestion** | Drop PDFs, DOCX, images or text files, or paste links. Paste a **GitHub repo** to import it as a Project, or your **GitHub profile** to pull in *every* repo at once (via the GitHub API — README, languages & topics become skills). Text is extracted (OCR fallback for scans); originals are stored untouched. |
 | **2 · Intelligent Categorization** | Every item is auto-classified into **Projects · Skills · Certifications · Internships · Achievements · Academics** with extracted title, organization, date and skills — no manual sorting. |
 | **3 · Relationship Engine** | A knowledge graph connects documents ↔ skills ↔ organizations, surfacing chains like **Certification → Skill → Project → Internship → Career Path**, plus AI insights and suggested careers. |
 | **4 · Digital Journey Timeline** | A visual, year-by-year timeline of your growth — from first certificate to latest achievement. |

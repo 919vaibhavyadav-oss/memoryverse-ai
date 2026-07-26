@@ -29,5 +29,7 @@ def ingest_url(payload: UrlIngestRequest, db: Session = Depends(get_db)):
     url = payload.url.strip()
     if not url.lower().startswith(("http://", "https://")):
         raise HTTPException(status_code=400, detail="Provide a valid http(s) URL.")
-    doc = ingestion.ingest_url(db, url, payload.title)
-    return doc.to_dict()
+    docs = ingestion.ingest_url(db, url, payload.title)
+    if not docs:
+        raise HTTPException(status_code=422, detail="Couldn't import anything from that link.")
+    return {"documents": [d.to_dict() for d in docs], "count": len(docs)}
